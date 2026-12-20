@@ -21,16 +21,17 @@ export function About() {
               Background &amp; Writing
             </h2>
 
-            <div className="mt-6 max-w-[260px]">
+            <div className="mt-6">
               {SITE_CONFIG.photoUrl ? (
                 <img
                   src={SITE_CONFIG.photoUrl}
                   alt={`Portrait of ${SITE_CONFIG.name}`}
                   loading="lazy"
-                  className="aspect-square w-full rounded-xl border border-[var(--border)] object-cover"
+                  decoding="async"
+                  className="h-44 w-44 rounded-full border border-[var(--border)] object-cover shadow-sm"
                 />
               ) : (
-                <figure className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-5">
+                <figure className="max-w-[260px] rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-5">
                   <div className="flex aspect-square w-full flex-col items-center justify-center rounded-lg bg-[var(--surface-subtle)] text-center">
                     <span className="font-serif-editorial text-3xl text-[var(--text)]">
                       {SITE_CONFIG.monogram}
@@ -45,6 +46,25 @@ export function About() {
                 </figure>
               )}
             </div>
+
+            <div className="mt-6 space-y-3">
+              <h3 className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                Education
+              </h3>
+              {SITE_CONFIG.educationHistory.map((edu) => (
+                <div
+                  key={edu.institution}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+                >
+                  <p className="text-sm font-semibold text-[var(--text)]">{edu.institution}</p>
+                  <p className="mt-0.5 text-xs text-[var(--accent-text)]">{edu.degree}</p>
+                  <p className="mt-1 font-mono-tech text-[11px] text-[var(--text-muted)]">
+                    {edu.period} · {edu.location}
+                  </p>
+                  <p className="mt-1.5 text-xs text-[var(--text)]">{edu.details}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-8 lg:col-span-8">
@@ -54,6 +74,52 @@ export function About() {
               ))}
             </div>
 
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+                <h3 className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  Experience
+                </h3>
+                <div className="mt-3 space-y-3">
+                  {SITE_CONFIG.experience.map((exp) => (
+                    <div key={exp.organization}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="text-sm font-semibold text-[var(--text)]">
+                          {exp.organization} · {exp.role}
+                        </p>
+                        <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                          {exp.period}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                        {exp.summary}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+                <h3 className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  Extra-Curriculars
+                </h3>
+                <div className="mt-3 space-y-3">
+                  {SITE_CONFIG.extracurriculars.map((item) => (
+                    <div key={item.organization}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="text-sm font-semibold text-[var(--text)]">
+                          {item.organization}
+                        </p>
+                        <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                          {item.period}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[var(--text-muted)]">{item.role}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
               <h3 className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 Currently
@@ -61,7 +127,10 @@ export function About() {
               <ul className="mt-3 space-y-2 text-sm text-[var(--text)]">
                 {SITE_CONFIG.currently.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                      aria-hidden="true"
+                    />
                     <span>{item}</span>
                   </li>
                 ))}

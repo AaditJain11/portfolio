@@ -115,7 +115,22 @@ export function Contact() {
               </a>
             </div>
 
-            {!SITE_CONFIG.resumeUrl && (
+            {SITE_CONFIG.resumeUrl ? (
+              <a
+                href={SITE_CONFIG.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 transition-colors hover:border-[var(--accent)]"
+              >
+                <div>
+                  <p className="text-sm font-medium text-[var(--text)]">Resume (PDF)</p>
+                  <p className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                    View or download full CV
+                  </p>
+                </div>
+                <ArrowUpRightIcon className="h-4 w-4 text-[var(--text-muted)] group-hover:text-[var(--accent-text)]" />
+              </a>
+            ) : (
               <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)]/50 px-4 py-3 font-mono-tech text-xs text-[var(--text-muted)]">
                 {SITE_CONFIG.resumePlaceholderNote}
               </div>
