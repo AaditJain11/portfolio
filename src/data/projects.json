@@ -1,0 +1,150 @@
+[
+  {
+    "id": "aagebatao",
+    "title": "AageBatao",
+    "subtitle": "Hinglish Next-Word Autocomplete",
+    "badge": "Research",
+    "badgeTone": "amber",
+    "description": "Next-word autocomplete for Roman-script Hinglish (code-mixed Hindi-English), built to study how far synthetic data can substitute for scarce real code-mixed text across model scales. Phase 0–1 delivers the 485k-sentence HingMix v0.1 corpus, KenLM n-gram baselines, a from-scratch NumPy LSTM, and PyTorch Word LSTMs from 2M to 60.8M parameters, alongside a live Cloud Run demo.",
+    "highlights": [
+      "Curated HingMix v0.1 (~485k real Roman-script Hinglish sentences, 10.2M train tokens) with HingBERT-LID tagging, foreign-text filtering, and MinHash deduplication against out-of-domain chat and social test sets.",
+      "Implemented an LSTM from scratch in NumPy with hand-derived backpropagation matching PyTorch autograd gradients to ~1e-17, proving learning dynamics from first principles.",
+      "PyTorch Word LSTM (size m, 8.8M params) cuts chat test perplexity by 43% vs a KenLM 5-gram baseline (432.2 → 246.1) and nearly doubles top-1 accuracy (8.8% → 16.4%), serving at 2.6 ms median CPU latency.",
+      "Reproducible uv + Makefile research workflow with YAML configs, exploration notebooks, automated test suites, and generated evaluation reports."
+    ],
+    "tags": ["ML", "NLP", "Research"],
+    "stack": ["PyTorch", "NumPy", "KenLM", "FastAPI", "Cloud Run", "uv"],
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://aagebatao-965812381494.asia-south1.run.app",
+        "primary": true
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/AaditJain11/AageBatao"
+      },
+      {
+        "label": "HingMix Dataset (Kaggle)",
+        "url": "https://www.kaggle.com/datasets/moksshanandu/hingmix-v0-1-roman-hinglish-next-word-dataset"
+      }
+    ],
+    "media": {
+      "type": "images",
+      "items": [
+        {
+          "src": "./images/aagebatao-scaling.png",
+          "alt": "Perplexity scaling plot comparing KenLM 5-gram baselines against PyTorch LSTM sizes xs through xl on chat and social test sets",
+          "caption": "Fig A — Perplexity vs non-embedding parameters (xs → xl vs 5-gram baseline)"
+        },
+        {
+          "src": "./images/aagebatao-buckets.png",
+          "alt": "Bar chart of top-3 accuracy across Hindi, English, switch Hindi-to-English, switch English-to-Hindi, and other token buckets",
+          "caption": "Fig B — Top-3 accuracy by code-switching bucket on the chat test set"
+        }
+      ],
+      "placeholderNote": "Optional: capture a screenshot of the live Cloud Run typing UI predicting Hinglish completions."
+    }
+  },
+  {
+    "id": "scrip",
+    "title": "Scrip",
+    "subtitle": "Personal Daily Reading Agent on GitHub Actions",
+    "badge": "Live",
+    "badgeTone": "teal",
+    "description": "A personal, curiosity-driven daily reading agent for AI & ML and Finance & Markets that runs on your own GitHub account at zero cost. Every morning it fetches feeds and arXiv papers, ranks candidates with your own Gemini API key, balances picks across tracks over a rolling 7-day window, and opens 3 reading picks (1 deep read, 2 skims) as GitHub Issues; replying saves a Markdown note and feeds tomorrow's curiosity threads.",
+    "highlights": [
+      "scrip-core (v1.2.7): pip-installable Python 3.11+ package enforcing a strict 2-call daily LLM budget (1 classify + 1 rank), atomic schema migrations (0 → 1 → 2), public-repo safety guards, and wire-contract drift tests.",
+      "scrip-template: public GitHub template repository with scheduled and comment-triggered Actions workflows so any user can fork into a private repo and start in minutes.",
+      "scrip-web: zero-backend static web app on GitHub Pages built with vanilla ES modules, strict CSP (zero innerHTML), ETag-cached GitHub REST API requests with fine-grained PATs, a 6-step setup wizard, and WebCrypto (PBKDF2-SHA256 + AES-256-GCM) multi-device hand-off."
+    ],
+    "tags": ["Agents", "Automation", "Python", "LLM"],
+    "stack": ["Python 3.11+", "GitHub Actions", "Gemini API", "GitHub REST API", "WebCrypto", "Vanilla ES Modules"],
+    "links": [
+      {
+        "label": "Open Scrip Web",
+        "url": "https://AaditJain11.github.io/scrip-web/",
+        "primary": true
+      }
+    ],
+    "subLinks": [
+      {
+        "label": "scrip-core",
+        "detail": "Python package",
+        "url": "https://github.com/AaditJain11/scrip-core"
+      },
+      {
+        "label": "scrip-template",
+        "detail": "Template repo",
+        "url": "https://github.com/AaditJain11/scrip-template"
+      },
+      {
+        "label": "scrip-web",
+        "detail": "GitHub Pages UI",
+        "url": "https://github.com/AaditJain11/scrip-web"
+      }
+    ],
+    "media": {
+      "type": "scrip-preview",
+      "placeholderNote": "Interactive preview based on scrip-web wire fixtures. Optionally replace or pair with screenshots of your live Today / Notes / Issue views."
+    }
+  },
+  {
+    "id": "spidy",
+    "title": "Spidy (Paper Crawler)",
+    "subtitle": "Interactive 60 fps arXiv Reader & Chrome Extension",
+    "badge": "Open source",
+    "badgeTone": "slate",
+    "description": "An interactive arXiv paper reader built with React, TypeScript, HTML5 Canvas, and Cheerio, available as both a serverless Manifest V3 Chrome extension and a local web app. Paste an arXiv link or launch from any arXiv tab to typeset the paper in Latin Modern while an 8-legged procedural spider crawls across the text at 60 fps, annotating meaningful words, key metrics, and the primary model name.",
+    "highlights": [
+      "Shares a single Cheerio + MathML AST parser across a serverless MV3 Chrome extension (direct browser fetch, IndexedDB cache, spidy omnibox) and a local Express + Vite app with a print-paper CLI.",
+      "Reconstructs LaTeXML HTML from arXiv (with ar5iv and abstract fallbacks) through a strict presentation MathML allowlist while preserving raw TeX strings.",
+      "Procedural 8-legged cellar spider driven by a low-pass tremor filter, critically damped spring physics, 2-bone analytic inverse kinematics, alternating tetrapod gait, and silk thread rendering.",
+      "Zero-reflow MarksEngine backed by a 64 × 64 px spatial hash grid, FNV-1a deterministic word scoring, metric detectors (e.g. 28.4 BLEU, 8 GPUs), and in-place model-name expansion."
+    ],
+    "tags": ["Frontend", "Canvas", "Chrome Extension", "TypeScript"],
+    "stack": ["React 19", "TypeScript", "HTML5 Canvas", "Cheerio", "Chrome MV3", "Express", "Vite"],
+    "links": [
+      {
+        "label": "GitHub (Spidy)",
+        "url": "https://github.com/AaditJain11/Spidy",
+        "primary": true
+      }
+    ],
+    "media": {
+      "type": "spidy-canvas",
+      "placeholderNote": "Live interactive HTML5 Canvas adaptation of Spidy's IK spider & MarksEngine. Move your cursor over the paper or toggle Auto-crawl."
+    }
+  },
+  {
+    "id": "ringbreaker",
+    "title": "RingBreaker",
+    "subtitle": "Real-Time P2P Fraud-Ring Detection & Analyst Console",
+    "badge": "Live",
+    "badgeTone": "teal",
+    "description": "Real-time fraud-ring detection for peer-to-peer payments that scores every transfer as a sender-to-receiver pair before funds move. Combines pair-level XGBoost with SHAP explanations, as-of transaction and identity graphs, a calibrated Extended Isolation Forest, lockstep cluster detection, and human-in-the-loop risk propagation.",
+    "highlights": [
+      "Computes 39 pair and 12 behavioural features using identical online/offline code and strict as-of queries, enforced by temporal-leakage tests.",
+      "Fuses supervised XGBoost pair scoring (0.60), calibrated Extended Isolation Forest anomaly detection (0.25), and lockstep cluster signals (0.15) with rolling pattern detection (loops, chains, fan-in, shared-device stars).",
+      "Achieves 73.7% fraud recall (rising to 77.9% after one analyst verdict), 95.7% BLOCK precision, 0.0% false positives on honest look-alike groups, ~123h sleeper-ring lead time, and 2.3 ms median scoring latency on a 11,199-payment held-out stream.",
+      "Ships as a single FastAPI + in-memory engine paired with a React + TypeScript + D3 analyst investigation console and Docker Cloud Run / Render deployment."
+    ],
+    "tags": ["ML", "Fraud Detection", "Graph", "Full Stack"],
+    "stack": ["Python", "XGBoost", "SHAP", "FastAPI", "NetworkX", "React", "TypeScript", "D3"],
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://ringbreaker.onrender.com/app",
+        "primary": true
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/AaditJain11/RingBreaker"
+      }
+    ],
+    "media": {
+      "type": "ringbreaker-preview",
+      "placeholderNote": "Interactive metrics & scoring pipeline from RingBreaker's held-out evaluation. Optionally pair with a screenshot of the live analyst dashboard."
+    }
+  }
+]
